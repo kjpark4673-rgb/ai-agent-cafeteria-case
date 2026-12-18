@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 에이전트 실전 워크플로우: 구내식당 메뉴 확인 사례</title>
+<meta property="og:title" content="AI 에이전트 실전 워크플로우: 구내식당 메뉴 확인 사례">
+<meta property="og:description" content="온라인 검색 한계 → 전화 실행 → 실시간 변수 대응까지">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Pretendard,-apple-system,sans-serif;background:#f2f4f6;color:#191f28;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:640px;margin:0 auto;padding:48px 20px 80px}
+.badge{display:inline-block;background:#e8f3ff;color:#3182f6;font-weight:700;font-size:13px;padding:6px 12px;border-radius:8px;margin-bottom:16px}
+h1{font-size:28px;font-weight:800;line-height:1.35;letter-spacing:-.5px}
+.sub{color:#6b7684;font-size:16px;margin-top:10px;font-weight:500}
+.flow{display:flex;gap:6px;flex-wrap:wrap;margin-top:20px}
+.flow span{background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;color:#4e5968}
+.card{background:#fff;border-radius:20px;padding:24px;margin-top:16px}
+.head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.num{width:32px;height:32px;border-radius:50%;background:#3182f6;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.head h2{font-size:19px;font-weight:700;letter-spacing:-.3px}
+.head small{display:block;font-size:13px;color:#8b95a1;font-weight:500}
+.item{padding:14px 0;border-top:1px solid #f2f4f6}
+.item:first-of-type{border-top:0;padding-top:0}
+.label{font-size:13px;font-weight:700;color:#3182f6;margin-bottom:4px}
+.label.warn{color:#f04452}
+.item p{font-size:15px;color:#333d4b}
+b{font-weight:700;color:#191f28}
+code{background:#f2f4f6;padding:2px 6px;border-radius:6px;font-size:14px;font-family:inherit;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips span{background:#f2f4f6;border-radius:8px;padding:5px 10px;font-size:13px;font-weight:600;color:#4e5968}
+.chips span.x{background:#fff0f1;color:#f04452}
+.chips span.o{background:#e8f3ff;color:#3182f6}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.menu div{background:#f9fafb;border-radius:12px;padding:12px}
+.menu small{display:block;font-size:12px;color:#8b95a1;font-weight:600}
+.menu strong{font-size:15px}
+.point{background:#3182f6;color:#fff;border-radius:20px;padding:28px 24px;margin-top:24px}
+.point .t{font-size:13px;font-weight:700;opacity:.8;margin-bottom:8px}
+.point h3{font-size:19px;font-weight:700;line-height:1.45;margin-bottom:16px}
+.point ol{list-style:none}
+.point li{background:rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;margin-top:8px;font-size:15px;font-weight:600;display:flex;gap:10px}
+.point li em{font-style:normal;opacity:.7}
+footer{text-align:center;color:#8b95a1;font-size:12px;margin-top:32px}
+</style></head><body><div class="wrap">
+<span class="badge">AI 에이전트 실전 사례</span>
+<h1>구내식당 메뉴 확인,<br>AI 에이전트는 이렇게 일합니다</h1>
+<p class="sub">온라인 검색 한계 → 전화 실행 → 실시간 변수 대응까지</p>
+<div class="flow"><span>요청</span><span>탐색</span><span>보고·승인</span><span>전화 실행</span><span>정리·전달</span></div>
+
+<section class="card"><div class="head"><div class="num">1</div><h2>사용자 요청<small>Goal &amp; Constraint</small></h2></div>
+<div class="item"><div class="label">입력</div><p>행사 일정·장소(KT 대전 인재개발원 제1연수관) + <b>"오늘 구내식당 점심 메뉴 찾아줘"</b></p></div>
+<div class="item"><div class="label warn">제약</div><p><b>"할루시네이션 절대 금지"</b> (확인된 사실만 전달)</p></div></section>
+
+<section class="card"><div class="head"><div class="num">2</div><h2>다중 소스 탐색<small>Multi-Source Search</small></h2></div>
+<div class="item"><div class="label">내부 채널 탐색</div><p>연결된 슬랙 워크스페이스 내 공지·대화 검색</p><div class="chips"><span class="x">식단 정보 없음</span></div></div>
+<div class="item"><div class="label">외부 웹 탐색</div><p>공식 홈페이지·블로그·급식업체 정보 조회</p><div class="chips"><span class="o">중식 11:40~13:00</span><span class="o">8,000원</span><span class="o">042-530-5675</span><span class="x">당일 식단표 온라인 비공개</span></div></div></section>
+
+<section class="card"><div class="head"><div class="num">3</div><h2>한계 보고 &amp; 실행 승인<small>Grounding &amp; Approval</small></h2></div>
+<div class="item"><div class="label">투명한 보고</div><p>추측이나 과거 식단표로 채우지 않고 <b>"온라인·슬랙에 오늘 식단표가 없다"</b>고 사실만 보고</p></div>
+<div class="item"><div class="label">다음 액션 제안</div><p>확보한 번호로 직접 전화 문의를 제안하고, <b>대외 접촉(전화 발신) 전 사용자 승인</b> 획득</p></div></section>
+
+<section class="card"><div class="head"><div class="num">4</div><h2>전화 실행 &amp; 실시간 변수 대응<small>Execution &amp; Human-in-the-Loop</small></h2></div>
+<div class="item"><div class="label warn">예외 발생</div><p>통화 중 직원이 <b>"업체별로 메뉴가 달라 업체명을 알아야 안내 가능"</b>이라고 반문</p></div>
+<div class="item"><div class="label">맥락 활용</div><p>기존 일정 맥락(CJ올리브네트웍스 행사)으로 1차 응답해 메뉴 확보</p></div>
+<div class="item"><div class="label">실시간 개입</div><p>통화 중 사용자가 추가로 알려준 현장 정보 <code>2층</code> <code>203호</code>를 즉시 반영</p></div>
+<div class="item"><div class="label">최소 정보 원칙</div><p>사용자 개인 이름·전화번호는 노출하지 않고 <b>행사 소속만</b> 전달</p></div></section>
+
+<section class="card"><div class="head"><div class="num">5</div><h2>구조화 전달 &amp; 잔여 불확실성 명시</h2></div>
+<div class="item"><div class="label">구조화</div><p>메인 · 국 · 반찬 · 밥/코너로 분류해 한눈에 보이게 정리</p>
+<div class="menu"><div><small>메인</small><strong>제육콩나물볶음</strong></div><div><small>국</small><strong>얼갈이된장국</strong></div><div><small>반찬</small><strong>분류 정리</strong></div><div><small>밥/코너</small><strong>분류 정리</strong></div></div></div>
+<div class="item"><div class="label warn">한계 명시</div><p><code>2층 CJ</code> 추가 확인 전 상대방이 통화를 종료 → <b>2층 별도 메뉴일 가능성</b>을 그대로 고지</p></div></section>
+
+<section class="point"><div class="t">수강생 공유 포인트</div>
+<h3>AI 에이전트는 "검색해서 답하는 것"이 아니라, 이렇게 완수하도록 설계해야 합니다</h3>
+<ol><li><em>①</em>없는 정보는 없다고 멈추고</li><li><em>②</em>현실 세계의 행동(전화 등)으로 우회하며</li><li><em>③</em>돌발 변수에 기존 맥락과 사용자 피드백을 결합해 완수</li></ol></section>
+<footer>케이마케팅컴퍼니 · AI 에이전트 과정 사례 자료</footer>
+</div></body></html>
